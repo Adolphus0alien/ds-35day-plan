@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数据结构 35 天冲刺计划（考点课 + 习题讲解）· 2026.11.27 – 12.31</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#171a1f; --ink2:#3d434d; --muted:#737a86;
+  --line:#e6e8ec; --line2:#f0f1f4;
+  --accent:#4f46e5; --accent-soft:#eef0fe;
+  --ok:#0f9d68; --ok-soft:#e7f7f0;
+  --warn:#b45309; --warn-soft:#fef6e7;
+  --video:#4f46e5; --src:#0e7490; --task:#b45309; --check:#0f9d68;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.62 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 64px}
+
+/* ---------- header ---------- */
+header{
+  display:flex;gap:24px;align-items:center;justify-content:space-between;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:22px 26px;flex-wrap:wrap;
+}
+h1{margin:0 0 6px;font-size:22px;letter-spacing:-.2px;font-weight:700}
+h1 .ver{font-size:11px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:3px 8px;border-radius:6px;margin-left:8px;vertical-align:2px;letter-spacing:0}
+.sub{margin:0;color:var(--muted);font-size:12.5px;line-height:1.7}
+.sub b{color:var(--ink2);font-weight:600}
+.hd-right{display:flex;align-items:center;gap:20px}
+.ring{position:relative;width:96px;height:96px;flex:0 0 auto}
+.ring svg{transform:rotate(-90deg)}
+.ring .val{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-variant-numeric:tabular-nums;
+}
+.ring .val b{font-size:20px;font-weight:700;letter-spacing:-.5px}
+.ring .val span{font-size:10.5px;color:var(--muted)}
+.stat{display:grid;grid-template-columns:auto auto;gap:6px 18px;font-size:12.5px}
+.stat dt{color:var(--muted)}
+.stat dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+
+/* ---------- toolbar ---------- */
+.toolbar{
+  display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+  margin:16px 0 20px;font-size:13px;
+}
+.btn{
+  border:1px solid var(--line);background:var(--card);color:var(--ink2);
+  padding:7px 13px;border-radius:9px;cursor:pointer;font-size:13px;font-family:inherit;
+  transition:.15s;display:inline-flex;align-items:center;gap:6px;
+}
+.btn:hover{border-color:#c9cdd6;background:#fafbfc}
+.btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.spacer{flex:1}
+.hint{color:var(--muted);font-size:12px}
+
+/* ---------- phase ---------- */
+.phase{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  margin-bottom:16px;overflow:hidden;
+}
+.ph-head{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:14px 20px;border-bottom:1px solid var(--line2);background:#fbfbfd;
+}
+.ph-tag{
+  font-size:11px;font-weight:700;letter-spacing:.4px;color:var(--accent);
+  background:var(--accent-soft);padding:3px 9px;border-radius:6px;flex:0 0 auto;
+}
+.ph-head h2{margin:0;font-size:15px;font-weight:650;flex:1;min-width:200px}
+.ph-meta{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ph-done{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* ---------- row ---------- */
+.row{
+  display:grid;grid-template-columns:24px 78px 1fr 62px;gap:12px;
+  padding:14px 20px;border-bottom:1px solid var(--line2);
+  cursor:pointer;transition:background .12s;position:relative;
+}
+.row:last-child{border-bottom:none}
+.row:hover{background:#fafbfd}
+.row input{appearance:none;-webkit-appearance:none;width:19px;height:19px;margin:3px 0 0;
+  border:1.6px solid #c4c8d0;border-radius:6px;cursor:pointer;transition:.15s;position:relative;flex:0 0 auto}
+.row input:checked{background:var(--ok);border-color:var(--ok)}
+.row input:checked::after{
+  content:"";position:absolute;left:5.6px;top:1.8px;width:4.6px;height:9px;
+  border:solid #fff;border-width:0 2px 2px 0;transform:rotate(43deg);
+}
+.d-no{font-weight:700;font-size:13.5px;font-variant-numeric:tabular-nums;line-height:1.35}
+.d-no span{display:block;font-weight:400;font-size:11px;color:var(--muted);letter-spacing:.2px}
+.d-body{min-width:0}
+.line{font-size:13px;color:var(--ink2);margin-bottom:3px;line-height:1.6}
+.line:last-child{margin-bottom:0}
+.line b{
+  display:inline-block;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:4px;
+  margin-right:7px;vertical-align:1.5px;letter-spacing:.3px;
+}
+.video b{color:var(--video);background:#eef0fe}
+.xiti b{color:#7c3aed;background:#f4ecfe}
+.src b{color:var(--src);background:#e5f6fa}
+.task b{color:var(--task);background:var(--warn-soft)}
+.check b{color:var(--check);background:var(--ok-soft)}
+.d-min{font-size:11.5px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;padding-top:2px}
+.row.today{background:#fffdf5}
+.row.today::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#f2b705;
+}
+.row.done{opacity:.42}
+.row.done .line{text-decoration:line-through;text-decoration-color:#c8ccd4}
+
+/* ---------- notes ---------- */
+.notes{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:16px;
+}
+.notes h3{margin:0 0 10px;font-size:14px}
+.notes ul{margin:0;padding-left:18px;font-size:13px;color:var(--ink2);line-height:1.85}
+.notes li::marker{color:var(--accent)}
+.notes .warn{
+  background:var(--warn-soft);border-left:3px solid #eab308;border-radius:0 8px 8px 0;
+  padding:10px 14px;font-size:12.5px;color:#7c4a03;margin-bottom:12px;
+}
+.notes code{background:#f1f2f5;padding:1px 5px;border-radius:4px;font-size:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+
+footer{text-align:center;color:var(--muted);font-size:11.5px;margin-top:26px;line-height:1.9}
+
+/* ---------- responsive ---------- */
+@media (max-width:720px){
+  .wrap{padding:16px 12px 48px}
+  header{padding:18px}
+  h1{font-size:18px}
+  .hd-right{width:100%;justify-content:space-between}
+  .row{grid-template-columns:24px 60px 1fr;gap:10px;padding:13px 14px}
+  .d-min{grid-column:3;text-align:left;padding-top:6px;color:#9aa0ab}
+  .line b{margin-right:5px}
+}
+
+/* ---------- print ---------- */
+@media print{
+  body{background:#fff}
+  .wrap{max-width:none;padding:0}
+  .toolbar,.hint,footer{display:none!important}
+  header{border:none;border-bottom:2px solid #000;border-radius:0;padding:0 0 12px;margin-bottom:14px}
+  .phase{break-inside:avoid;border:1px solid #d7dae0;margin-bottom:10px}
+  .row{break-inside:avoid;padding:9px 12px}
+  .row.done{opacity:1}
+  .row.done .line{text-decoration:none}
+  .notes{break-inside:avoid}
+  .btn{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <h1>数据结构 · 35 天冲刺计划表<span class="ver">含习题讲解</span></h1>
+      <p class="sub">
+        2026.11.27 – 2026.12.31 ｜ 每日 4h+ ｜ 零基础起点<br>
+        <b>考点课</b> 王道 BV1b7411N798（104P / 30.7h）　
+        <b>习题课</b> 王道2027版习题讲解 BV1h6r5YTEQ7（144P / 35.0h）<br>
+        合计 <b>64.6h</b>，30 个教学日日均 <b>129 分钟</b> ｜ 知识梳理与真题：<b>simple408.cn</b>
+      </p>
+    </div>
+    <div class="hd-right">
+      <div class="ring">
+        <svg width="96" height="96">
+          <circle cx="48" cy="48" r="42" fill="none" stroke="#eceef2" stroke-width="8"/>
+          <circle id="ringFg" cx="48" cy="48" r="42" fill="none" stroke="#4f46e5" stroke-width="8"
+                  stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="263.9"
+                  style="transition:stroke-dashoffset .45s ease"/>
+        </svg>
+        <div class="val"><b id="pct">0%</b><span id="dayTxt">0 / 35 天</span></div>
+      </div>
+      <dl class="stat">
+        <dt>已完成</dt><dd id="s1">0 天</dd>
+        <dt>视频已看</dt><dd id="s2">0.0 h</dd>
+        <dt>剩余视频</dt><dd id="s3">29.7 h</dd>
+        <dt>距 12/31</dt><dd id="s4">—</dd>
+      </dl>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <button class="btn" id="btnToday">跳到今天</button>
+    <button class="btn" id="btnHide">只看未完成</button>
+    <span class="spacer"></span>
+    <span class="hint">勾选自动保存，关掉页面不丢</span>
+    <button class="btn" id="btnPrint">打印 / 存 PDF</button>
+    <button class="btn" id="btnReset">清空进度</button>
+  </div>
+
+  <div class="notes">
+    <div class="warn">
+      <b>两套视频加起来 64.6 小时，35 天里没有富余。</b>所以纪律只有一条：<b>先做题，再听讲解</b>——
+      每天先按「练习」一栏自己做完课后选择题，对完答案，<b>只听做错和没把握的那几组分P</b>。
+      把习题讲解当连续剧从头刷到尾，等于把 35 小时代替了本该自己动手的 35 小时，到考场上还是不会。
+    </div>
+    <div class="warn">
+      <b>习题讲解只讲选择题。</b>408 数据结构 45 分里有 23 分是<b>综合题</b>（手写算法 + 推导），
+      两套视频都不覆盖。所以每个章节末尾的「手写」专项不能省，真题冲刺那 5 天是唯一补这个口子的时间。
+    </div>
+    <h3>这张表怎么用</h3>
+    <ul>
+      <li><b>每天四步：</b>做课后题（先自己做，别翻答案）→ 对答案 → 听讲解（错题优先，1.25–1.5×）→ 写「自检」。自检过不了，当天不算完成。</li>
+      <li><b>考点课倍速：</b>绪论 / 线性表 / 栈队列 1.25–1.5×；树 / 图 / 查找 / 排序 1.0–1.25×，<b>必须边看边在纸上画</b>。</li>
+      <li><b>习题课倍速：</b>做对的组直接跳过，做错的组原速听完并暂停重做一遍。这是把 35 小时压到 20 小时左右的唯一办法。</li>
+      <li><b>错题本从第一天开始：</b>只写「错因 + 正确思路」一行，不抄题干。D35 只刷错题本。</li>
+      <li><b>允许滑 1 天，不许滑 2 天。</b>落后就砍掉当天的习题讲解（保留考点课），把讲解顺延到次日——顺序可以乱，<b>考点课不能断</b>。</li>
+    </ul>
+  </div>
+
+  <main id="app"></main>
+
+  <footer>
+    数据结构占 408 的 45 分：选择题约 10–11 题（22 分）+ 综合题 2 题（23 分）<br>
+    考点课 29.7h + 习题课 35.0h = 64.6h ｜ 计划表生成于 2026-11-27 ｜ 勾选状态存在本机 localStorage
+  </footer>
+</div>
+
+<script>
+const PLAN = [{"tag": "阶段 1","name": "打地基 · 绪论与线性表","range": "D1–D4","dates": "11.27 – 11.30","min": 537,"items": [{"d": 1,"date": "11/27","wd": "五","min": 138,"mk": 93,"mx": 45,"k": "P2–P3、P5–P7","x": "P1–P3","src": "1.1 基本概念；1.2 算法与复杂度","task": "先做题（1.1 基本概念 / 1.2 算法与复杂度 课后选择）→ 对答案 → 听讲解 P1–P3；复杂度推导 10 题（写出每层的执行次数）","check": "三层嵌套循环的复杂度能当场推出来"},{"d": 2,"date": "11/28","wd": "六","min": 126,"mk": 75,"mx": 51,"k": "P8–P11","x": "P4–P6","src": "1.2 算法与复杂度；2.1 线性表定义；2.2 顺序表","task": "先做题（1.2 算法与复杂度 / 2.1 线性表定义 / 2.2 顺序表 课后选择）→ 对答案 → 听讲解 P4–P6；复杂度推导 10 题（写出每层的执行次数）；手写 5 个顺序表算法：删最小值、逆置、删指定值、合并两有序表、找中位数","check": "插入删除平均移动 n/2，能推公式也能解释原因"},{"d": 3,"date": "11/29","wd": "日","min": 134,"mk": 91,"mx": 43,"k": "P12–P18","x": "P7–P9","src": "2.2 顺序表；2.3 链表","task": "先做题（2.2 顺序表 / 2.3 链表 课后选择）→ 对答案 → 听讲解 P7–P9；手写 5 个顺序表算法：删最小值、逆置、删指定值、合并两有序表、找中位数；手写：头插/尾插建表、单链表逆置、找中间结点、判环、两链表公共结点","check": "白纸裸写单链表插入删除，不翻书不查伪代码"},{"d": 4,"date": "11/30","wd": "一","min": 139,"mk": 15,"mx": 124,"k": "P19","x": "P10–P17","src": "2.3 链表","task": "先做题（2.3 链表 课后选择）→ 对答案 → 听讲解 P10–P17；手写：头插/尾插建表、单链表逆置、找中间结点、判环、两链表公共结点","check": "白纸裸写单链表插入删除，不翻书不查伪代码"}]},{"tag": "阶段 2","name": "栈队列数组与串","range": "D5–D9","dates": "12.01 – 12.05","min": 643,"items": [{"d": 5,"date": "12/01","wd": "二","min": 133,"mk": 57,"mx": 76,"k": "P20–P25","x": "P18–P24","src": "3.1 栈；3.2 队列","task": "先做题（3.1 栈 / 3.2 队列 课后选择）→ 对答案 → 听讲解 P18–P24","check": "顺序栈 / 链栈的 top 指针操作零错误"},{"d": 6,"date": "12/02","wd": "三","min": 135,"mk": 59,"mx": 76,"k": "P26–P28","x": "P25–P29","src": "3.2 队列；3.3 栈的应用","task": "先做题（3.2 队列 / 3.3 栈的应用 课后选择）→ 对答案 → 听讲解 P25–P29；循环队列判满三种写法（牺牲单元 / size 计数 / tag 标记）各写一遍","check": "四个 front/rear 公式脱口而出，能解释为什么牺牲一个单元"},{"d": 7,"date": "12/03","wd": "四","min": 113,"mk": 42,"mx": 71,"k": "P29–P31","x": "P30–P33","src": "3.3 栈的应用","task": "先做题（3.3 栈的应用 课后选择）→ 对答案 → 听讲解 P30–P33；中缀转后缀 10 题 + 后缀表达式求值 5 题","check": "表达式求值手推不出错，递归调用栈画得出"},{"d": 8,"date": "12/04","wd": "五","min": 127,"mk": 69,"mx": 58,"k": "P32–P34","x": "P34–P37","src": "3.4 矩阵压缩；4.1 串","task": "先做题（3.4 矩阵压缩 / 4.1 串 课后选择）→ 对答案 → 听讲解 P34–P37；特殊矩阵下标计算 15 题（对称 / 三角 / 三对角）","check": "给定 i,j 能当场推出压缩数组下标"},{"d": 9,"date": "12/05","wd": "六","min": 135,"mk": 80,"mx": 55,"k": "P35、P38–P40","x": "P38–P41","src": "4.2 KMP","task": "先做题（4.2 KMP 课后选择）→ 对答案 → 听讲解 P38–P41；next 与 nextval 手算 20 题（含下标从 0 和从 1 两套）","check": "任意模式串 5 分钟写出 next 与 nextval，下标从 0/1 两套都对"}]},{"tag": "阶段 3","name": "树与二叉树（分值大户）","range": "D10–D14","dates": "12.06 – 12.10","min": 667,"items": [{"d": 10,"date": "12/06","wd": "日","min": 128,"mk": 53,"mx": 75,"k": "P41–P45","x": "P42–P47","src": "5.1 树的概念；5.2 二叉树","task": "先做题（5.1 树的概念 / 5.2 二叉树 课后选择）→ 对答案 → 听讲解 P42–P47；树的性质计算 10 题（n0=n2+1、第 i 层结点数、高度与结点数互推）","check": "n0=n2+1、结点数↔度数↔高度互换能推"},{"d": 11,"date": "12/07","wd": "一","min": 135,"mk": 40,"mx": 95,"k": "P46–P48","x": "P48–P54","src": "5.2 二叉树；5.3.1 遍历与构造","task": "先做题（5.2 二叉树 / 5.3.1 遍历与构造 课后选择）→ 对答案 → 听讲解 P48–P54；完全二叉树编号关系 + 叶子结点数推算 10 题","check": "完全二叉树编号关系、n1 只能取 0 或 1，说得清为什么"},{"d": 12,"date": "12/08","wd": "二","min": 129,"mk": 73,"mx": 56,"k": "P49–P52","x": "P55–P58","src": "5.3.1 遍历与构造；5.3.2 线索树；5.4 树森转换","task": "先做题（5.3.1 遍历与构造 / 5.3.2 线索树 / 5.4 树森转换 课后选择）→ 对答案 → 听讲解 P55–P58；遍历序列互推 10 题 + 手写递归版三种遍历与非递归中序；线索化专项 15 题（画中序线索、找前驱后继）","check": "能手画中序线索链表并写出找前驱的两分支判断"},{"d": 13,"date": "12/09","wd": "三","min": 136,"mk": 76,"mx": 60,"k": "P53–P56","x": "P59–P63","src": "5.4 树森转换；5.5 哈夫曼与并查集","task": "先做题（5.4 树森转换 / 5.5 哈夫曼与并查集 课后选择）→ 对答案 → 听讲解 P59–P63；树↔森林↔二叉树转换 5 题","check": "树↔森林↔二叉树转换一次画对"},{"d": 14,"date": "12/10","wd": "四","min": 139,"mk": 41,"mx": 98,"k": "P57–P58","x": "P64–P69","src": "5.5 哈夫曼与并查集；6.1 图的概念","task": "先做题（5.5 哈夫曼与并查集 / 6.1 图的概念 课后选择）→ 对答案 → 听讲解 P64–P69；哈夫曼构造 + WPL 计算 10 题；并查集 find/union 手写","check": "WPL 一次算对；并查集 find（含路径压缩）/union 能写"}]},{"tag": "阶段 4","name": "图（算法最密）","range": "D15–D19","dates": "12.11 – 12.15","min": 664,"items": [{"d": 15,"date": "12/11","wd": "五","min": 140,"mk": 50,"mx": 90,"k": "P59–P62","x": "P70–P76","src": "6.1 图的概念；6.2 图存储","task": "先做题（6.1 图的概念 / 6.2 图存储 课后选择）→ 对答案 → 听讲解 P70–P76；四种存储结构对比表（空间、度、边判断、适用场景）自己画一张","check": "四种存储的适用场景各一句话说清"},{"d": 16,"date": "12/12","wd": "六","min": 138,"mk": 75,"mx": 63,"k": "P63–P66","x": "P77–P80","src": "6.3 图遍历；6.4 图的应用","task": "先做题（6.3 图遍历 / 6.4 图的应用 课后选择）→ 对答案 → 听讲解 P77–P80；BFS/DFS 手工模拟 8 题（遍历序列、生成树、连通分量数）","check": "同一张图在邻接矩阵与邻接表下的遍历序列不同，能分别写"},{"d": 17,"date": "12/13","wd": "日","min": 121,"mk": 100,"mx": 21,"k": "P67–P71","x": "P81","src": "6.4 图的应用","task": "先做题（6.4 图的应用 课后选择）→ 对答案 → 听讲解 P81","check": "四个算法手推全对；关键路径 ve/vl/e/l 不错位"},{"d": 18,"date": "12/14","wd": "一","min": 130,"mk": 0,"mx": 130,"k": "","x": "P82–P88","src": "6.4 图的应用","task": "先做题（6.4 图的应用 课后选择）→ 对答案 → 听讲解 P82–P88","check": "四个算法手推全对；关键路径 ve/vl/e/l 不错位"},{"d": 19,"date": "12/15","wd": "二","min": 135,"mk": 70,"mx": 65,"k": "P72–P75","x": "P89–P93","src": "6.4 图的应用；7.1 查找概念；7.2 线性查找","task": "先做题（6.4 图的应用 / 7.1 查找概念 / 7.2 线性查找 课后选择）→ 对答案 → 听讲解 P89–P93；Prim / Kruskal / Dijkstra / Floyd 各手推 4 题 + 关键路径 5 题（全部画表逐轮记录）","check": "四个算法手推全对；关键路径 ve/vl/e/l 不错位"}]},{"tag": "阶段 5","name": "查找（选择题主战场）","range": "D20–D25","dates": "12.16 – 12.21","min": 786,"items": [{"d": 20,"date": "12/16","wd": "三","min": 121,"mk": 51,"mx": 70,"k": "P76–P77","x": "P94–P97","src": "7.2 线性查找；7.3 树形查找","task": "先做题（7.2 线性查找 / 7.3 树形查找 课后选择）→ 对答案 → 听讲解 P94–P97；折半查找判定树构造 + ASL 计算 10 题","check": "判定树高度 ⌈log₂(n+1)⌉ 与 ASL 公式默写"},{"d": 21,"date": "12/17","wd": "四","min": 126,"mk": 98,"mx": 28,"k": "P78–P81","x": "P98–P99","src": "7.3 树形查找","task": "先做题（7.3 树形查找 课后选择）→ 对答案 → 听讲解 P98–P99","check": "LL/RR/LR/RL 一眼判断；红黑五条性质默写"},{"d": 22,"date": "12/18","wd": "五","min": 133,"mk": 49,"mx": 84,"k": "P82–P83","x": "P100–P104","src": "7.3 树形查找；7.4 B树/B+树","task": "先做题（7.3 树形查找 / 7.4 B树/B+树 课后选择）→ 对答案 → 听讲解 P100–P104；AVL 四种旋转 15 题 + 红黑树插入 8 题","check": "LL/RR/LR/RL 一眼判断；红黑五条性质默写"},{"d": 23,"date": "12/19","wd": "六","min": 138,"mk": 31,"mx": 107,"k": "P84–P85","x": "P105–P110","src": "7.4 B树/B+树；7.5 散列表","task": "先做题（7.4 B树/B+树 / 7.5 散列表 课后选择）→ 对答案 → 听讲解 P105–P110；B 树阶数与关键字范围 6 题 + 插入分裂/删除合并手画 6 题","check": "m 阶 B 树关键字数 ⌈m/2⌉-1 ~ m-1 用得对"},{"d": 24,"date": "12/20","wd": "日","min": 130,"mk": 82,"mx": 48,"k": "P86–P89","x": "P111–P114","src": "7.5 散列表","task": "先做题（7.5 散列表 课后选择）→ 对答案 → 听讲解 P111–P114","check": "失败 ASL 的分母到底是谁，两种教材写法都能对应"},{"d": 25,"date": "12/21","wd": "一","min": 138,"mk": 66,"mx": 72,"k": "P90–P93","x": "P115–P122","src": "7.5 散列表；8.1 排序概念；8.2 插入/希尔；8.3 冒泡/快排","task": "先做题（7.5 散列表 / 8.1 排序概念 / 8.2 插入/希尔 / 8.3 冒泡/快排 课后选择）→ 对答案 → 听讲解 P115–P122；散列成功 / 失败 ASL 15 题（每年丢分重灾区）；直接插入 / 希尔 手工模拟 5 趟（写全每趟结果）","check": "希尔为什么不稳定、增量序列如何影响复杂度"}]},{"tag": "阶段 6","name": "排序（稳定性 + 外部排序）","range": "D26–D30","dates": "12.22 – 12.26","min": 581,"items": [{"d": 26,"date": "12/22","wd": "二","min": 122,"mk": 42,"mx": 80,"k": "P94–P95","x": "P123–P126","src": "8.3 冒泡/快排；8.4 选择/堆排序","task": "先做题（8.3 冒泡/快排 / 8.4 选择/堆排序 课后选择）→ 对答案 → 听讲解 P123–P126；快排划分过程 8 题（含一次划分后元素位置）","check": "快排最坏 O(n²) 的触发条件说清"},{"d": 27,"date": "12/23","wd": "三","min": 117,"mk": 62,"mx": 55,"k": "P96–P98","x": "P127–P131","src": "8.4 选择/堆排序；8.5 归并/基数","task": "先做题（8.4 选择/堆排序 / 8.5 归并/基数 课后选择）→ 对答案 → 听讲解 P127–P131；建堆 + 调整 10 题；堆插入删除 6 题","check": "建堆 O(n) 而非 O(nlogn) 的推导讲得出"},{"d": 28,"date": "12/24","wd": "四","min": 129,"mk": 62,"mx": 67,"k": "P99–P100","x": "P132–P136","src": "8.5 归并/基数；8.6 计数排序与比较","task": "先做题（8.5 归并/基数 / 8.6 计数排序与比较 课后选择）→ 对答案 → 听讲解 P132–P136；二路归并趟数 5 题 + 基数排序模拟 5 题","check": "归并趟数 ⌈log₂n⌉、基数 O(d(n+r)) 说得清"},{"d": 29,"date": "12/25","wd": "五","min": 133,"mk": 48,"mx": 85,"k": "P101–P102","x": "P137–P140","src": "8.6 计数排序与比较；8.7 外部排序","task": "先做题（8.6 计数排序与比较 / 8.7 外部排序 课后选择）→ 对答案 → 听讲解 P137–P140；21 个排序算法大表白纸默写（时间 / 空间 / 稳定性）","check": "大表白纸默写全对，稳定性栏零错误"},{"d": 30,"date": "12/26","wd": "六","min": 80,"mk": 30,"mx": 50,"k": "P103–P104","x": "P141–P144","src": "8.7 外部排序","task": "先做题（8.7 外部排序 课后选择）→ 对答案 → 听讲解 P141–P144；外部排序 IO 次数 10 题 + 败者树/置换选择/最佳归并树 8 题","check": "k 路归并趟数 ⌈log_k m⌉ 与总 IO 次数公式能推"}]},{"tag": "阶段 7","name": "真题冲刺与收口","range": "D31–D35","dates": "12.27 – 12.31","min": 0,"items": [{"d": 31,"date": "12/27","wd": "日","min": 0,"mk": 0,"mx": 0,"k": "不看书，纯输出","x": "不看书，纯输出","src": "—","task": "画 8 章知识地图（A3 一张纸）；整理「复杂度 + ASL + 公式」速记表；把第 5–8 章还没刷的章末真题选择补完","check": "知识地图能默画主干，不翻书"},{"d": 32,"date": "12/28","wd": "一","min": 0,"mk": 0,"mx": 0,"k": "—","x": "—","src": "2009–2016 真题","task": "8 套数据结构部分限时：每套选择 25 分钟 + 综合 35 分钟；只精做错题，做对的不再重看","check": "平均每套得分 ≥ 30 / 45；错题归档到错题本对应章节"},{"d": 33,"date": "12/29","wd": "二","min": 0,"mk": 0,"mx": 0,"k": "—","x": "—","src": "2017–2021 真题","task": "5 套限时；重点打磨综合题书写格式：设变量 → 算法思想 → 代码/推导 → 复杂度","check": "综合题步骤规范，不跳步、不写伪代码糊弄"},{"d": 34,"date": "12/30","wd": "三","min": 0,"mk": 0,"mx": 0,"k": "—","x": "—","src": "2022–2026 真题","task": "5 套限时；把 5 类综合题（链表操作 / 树 / 图 / 查找 / 排序）各固化一套答题模板","check": "每类综合题都能开口写下第一句"},{"d": 35,"date": "12/31","wd": "四","min": 0,"mk": 0,"mx": 0,"k": "—","x": "—","src": "全真模考与收口","task": "完整一套 408 只做数据结构部分并计时 45 分钟 → 对答案 → 错题重做 → 二次归因（知识盲区 / 计算失误 / 审题）","check": "45 分卷 ≥ 35 分；交付「错题本 + 一页速记卡」"}]}];
+
+/* ---------------- state ---------------- */
+const KEY = 'ds408plan.2026.v1';
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e) { state = {}; }
+
+const TOTAL_DAYS = PLAN.reduce((a,p)=>a+p.items.length,0);
+const TOTAL_MIN  = PLAN.reduce((a,p)=>a+p.items.reduce((b,i)=>b+i.min,0),0);
+
+/* ---------------- render ---------------- */
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function render(){
+  const app = document.getElementById('app');
+  app.innerHTML = PLAN.map((ph, pi) => {
+    const doneN = ph.items.filter(i => state[i.d]).length;
+    return `
+    <article class="phase" data-phase="${pi}">
+      <div class="ph-head">
+        <span class="ph-tag">${esc(ph.tag)}</span>
+        <h2>${esc(ph.name)}</h2>
+        <span class="ph-meta">${esc(ph.range)} ｜ ${esc(ph.dates)}${ph.min ? ' ｜ 视频 ' + ph.min + ' 分钟' : ''}</span>
+        <span class="ph-done">${doneN}/${ph.items.length}</span>
+      </div>
+      ${ph.items.map(it => `
+        <label class="row${state[it.d] ? ' done' : ''}" data-d="${it.d}" id="row-d${it.d}">
+          <input type="checkbox" ${state[it.d] ? 'checked' : ''} aria-label="第 ${it.d} 天完成">
+          <div class="d-no">D${it.d}<span>${esc(it.date)} ${esc(it.wd)}</span></div>
+          <div class="d-body">
+            <div class="line video"><b>考点</b>${it.k ? esc(it.k) + '　共 ' + it.mk + '′' : '—'}</div>
+            <div class="line xiti"><b>习题</b>${it.x && it.x !== '—' ? esc(it.x) + '　共 ' + it.mx + '′' : '—'}</div>
+            <div class="line src"><b>简纲</b>${esc(it.src)}</div>
+            <div class="line task"><b>练习</b>${it.task}</div>
+            <div class="line check"><b>自检</b>${esc(it.check)}</div>
+          </div>
+          <div class="d-min">${it.min ? it.min + '′' : '—'}</div>
+        </label>`).join('')}
+    </article>`;
+  }).join('');
+
+  app.querySelectorAll('.row').forEach(row => {
+    const cb = row.querySelector('input');
+    cb.addEventListener('change', () => {
+      const d = row.dataset.d;
+      if (cb.checked) state[d] = true; else delete state[d];
+      row.classList.toggle('done', cb.checked);
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){}
+      updateStats();
+    });
+  });
+  updateStats();
+}
+
+function updateStats(){
+  const doneD = Object.keys(state).filter(k => state[k]).length;
+  let doneMin = 0;
+  PLAN.forEach(p => p.items.forEach(i => { if (state[i.d]) doneMin += i.min; }));
+
+  const pct = TOTAL_DAYS ? Math.round(doneD / TOTAL_DAYS * 100) : 0;
+  document.getElementById('pct').textContent = pct + '%';
+  document.getElementById('dayTxt').textContent = doneD + ' / ' + TOTAL_DAYS + ' 天';
+  document.getElementById('s1').textContent = doneD + ' 天';
+  document.getElementById('s2').textContent = (doneMin/60).toFixed(1) + ' h';
+  document.getElementById('s3').textContent = ((TOTAL_MIN - doneMin)/60).toFixed(1) + ' h';
+
+  const C = 2 * Math.PI * 42;
+  document.getElementById('ringFg').setAttribute('stroke-dashoffset', C * (1 - doneD / TOTAL_DAYS));
+
+  // countdown
+  const end = new Date(2026, 11, 31, 23, 59, 59);
+  const now = new Date();
+  const days = Math.ceil((end - now) / 86400000);
+  document.getElementById('s4').textContent = (days > 0 ? days + ' 天' : '已到期');
+
+  // phase counters
+  PLAN.forEach((p, pi) => {
+    const el = document.querySelector(`.phase[data-phase="${pi}"] .ph-done`);
+    if (el) el.textContent = p.items.filter(i => state[i.d]).length + '/' + p.items.length;
+  });
+}
+
+/* ---------------- today ---------------- */
+function findTodayDay(){
+  const n = new Date();
+  const key = `${n.getMonth()+1}/${n.getDate()}`.replace(/^(\d)\//,'0$1/').replace(/\/(\d)$/,'/0$1');
+  let hit = null;
+  PLAN.forEach(p => p.items.forEach(i => {
+    const k = i.date.replace(/^(\d)\//,'0$1/').replace(/\/(\d)$/,'/0$1');
+    if (k === key) hit = i.d;
+  }));
+  if (hit) return hit;
+  // fallback: first unchecked
+  for (const p of PLAN) for (const i of p.items) if (!state[i.d]) return i.d;
+  return 1;
+}
+
+function markToday(){
+  document.querySelectorAll('.row.today').forEach(r => r.classList.remove('today'));
+  const d = findTodayDay();
+  const row = document.getElementById('row-d' + d);
+  if (row) row.classList.add('today');
+  return row;
+}
+
+/* ---------------- controls ---------------- */
+document.getElementById('btnToday').addEventListener('click', () => {
+  const row = markToday();
+  if (row) row.scrollIntoView({behavior:'smooth', block:'center'});
+});
+
+const btnHide = document.getElementById('btnHide');
+btnHide.addEventListener('click', () => {
+  const on = btnHide.classList.toggle('on');
+  btnHide.textContent = on ? '显示全部' : '只看未完成';
+  document.querySelectorAll('.row').forEach(r => {
+    const hide = on && r.classList.contains('done');
+    r.style.display = hide ? 'none' : '';
+  });
+  document.querySelectorAll('.phase').forEach(p => {
+    const vis = [...p.querySelectorAll('.row')].some(r => r.style.display !== 'none');
+    p.style.display = vis ? '' : 'none';
+  });
+});
+
+document.getElementById('btnPrint').addEventListener('click', () => window.print());
+
+document.getElementById('btnReset').addEventListener('click', () => {
+  if (!confirm('确定清空全部打卡进度？此操作不可撤销。')) return;
+  state = {};
+  try { localStorage.removeItem(KEY); } catch(e){}
+  render();
+  markToday();
+});
+
+/* ---------------- boot ---------------- */
+render();
+const tr = markToday();
+if (tr) setTimeout(() => tr.scrollIntoView({behavior:'smooth', block:'center'}), 260);
+</script>
+</body>
+</html>
